@@ -1,22 +1,91 @@
+/* Akal LM Research Initiative — Playful Doodle / Flat Mascot Tokens
+ * Terinspirasi dari struktur ramah https://luqni.my.id/ dengan karakter Flat Doodle + Brain Mascot
+ */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./fonts/Manrope-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 56px;
+  --space-3xl: 88px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container: 1160px;
+  --gutter: 24px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 160ms;
+}
+
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(96.5% 0.016 82); --color-paper-2: oklch(93.5% 0.02 80); --color-paper-3: oklch(89% 0.024 78);
-  --color-ink: oklch(17% 0.012 60); --color-ink-2: oklch(28% 0.014 60); --color-muted: oklch(49% 0.014 65);
-  --color-rule: oklch(80% 0.018 75); --color-rule-2: oklch(66% 0.02 72);
-  --color-accent: oklch(45% 0.18 262); --color-accent-ink: oklch(97% 0.012 82); --color-focus: oklch(50% 0.18 262);
-  --color-guide: oklch(55% 0.16 262 / 0.5);
-  --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.02em; --display-weight: 400; --display-optical: 96;
+  --bg: #EEF4FC;
+  --surface: #FFFFFF;
+  --surface-alt: #F7FAFF;
+  --ink: #141B29;
+  --ink-soft: #43526B;
+  --accent: #1D6FE8;
+  --accent-hover: #1558BE;
+  --accent-soft: #DCEBFF;
+  --coral: #FF7597;
+  --coral-soft: #FFE4EC;
+  --sun: #FFD166;
+  --sun-soft: #FFF4D4;
+  --mint: #22C55E;
+  --mint-soft: #DCFCE7;
+  --code-bg: #141B29;
+  --code-ink: #F4F8FF;
+  --code-muted: #9DB2CE;
+  --border: #141B29;
+  --border-soft: rgba(20, 27, 41, 0.14);
+  --shadow: 4px 4px 0 #141B29;
+  --shadow-sm: 3px 3px 0 #141B29;
+  --shadow-lg: 6px 6px 0 #141B29;
+  --nav-bg: rgba(255, 255, 255, 0.90);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121722;
+  --surface: #1B2333;
+  --surface-alt: #161D2B;
+  --ink: #F4F8FF;
+  --ink-soft: #A7B7CF;
+  --accent: #5FA0FF;
+  --accent-hover: #82B6FF;
+  --accent-soft: #213452;
+  --coral: #FF87A5;
+  --coral-soft: #3D212D;
+  --sun: #FFD166;
+  --sun-soft: #3A311A;
+  --mint: #4ADE80;
+  --mint-soft: #193827;
+  --code-bg: #0C1018;
+  --code-ink: #F4F8FF;
+  --code-muted: #93A8C6;
+  --border: #E2ECFF;
+  --border-soft: rgba(226, 236, 255, 0.18);
+  --shadow: 4px 4px 0 #070A10;
+  --shadow-sm: 3px 3px 0 #070A10;
+  --shadow-lg: 6px 6px 0 #070A10;
+  --nav-bg: rgba(27, 35, 51, 0.92);
 }

@@ -1,10 +1,21 @@
-/* Akal LM Portal — Progressive enhancement for model filter, quickstart tabs, and copy */
+/* Akal LM Portal — Filter, Tabs, Copy, Theme Toggle, and Live HF Download Counter */
 (function () {
   "use strict";
 
-  /* 1. Model catalog category filter */
-  var filterButtons = document.querySelectorAll(".toggle-btn[data-filter]");
-  var rows = document.querySelectorAll("#model-tbody tr[data-cat]");
+  /* 1. Light / Dark theme toggle */
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("akal_theme", next); } catch (e) {}
+    });
+  }
+
+  /* 2. Model catalog filter */
+  var filterButtons = document.querySelectorAll(".filter-pill[data-filter]");
+  var cards = document.querySelectorAll("#model-grid .model-card[data-cat]");
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -12,14 +23,13 @@
       filterButtons.forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
-      rows.forEach(function (row) {
-        var cat = row.getAttribute("data-cat");
-        row.hidden = target !== "all" && cat !== target;
+      cards.forEach(function (card) {
+        card.hidden = target !== "all" && card.getAttribute("data-cat") !== target;
       });
     });
   });
 
-  /* 2. Quickstart accessible tab switcher */
+  /* 3. Quickstart tabs */
   var tabs = document.querySelectorAll(".tab-btn[role='tab']");
   var panels = document.querySelectorAll(".code-panel[role='tabpanel']");
 
@@ -35,20 +45,34 @@
     });
   });
 
-  /* 3. Copy command to clipboard */
+  /* 4. Copy command */
   var copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
   copyButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var codeEl = document.getElementById(btn.getAttribute("data-copy"));
       if (!codeEl || !navigator.clipboard) return;
-      var text = codeEl.textContent || "";
-      navigator.clipboard.writeText(text).then(function () {
+      navigator.clipboard.writeText(codeEl.textContent || "").then(function () {
         var prev = btn.textContent;
-        btn.textContent = "Tersalin";
+        btn.textContent = "Tersalin!";
         window.setTimeout(function () {
           btn.textContent = prev;
         }, 1600);
       });
     });
   });
+
+  /* 5. Live total Hugging Face downloads (graceful fallback to static verified number) */
+  var totalEl = document.querySelector("[data-hf-total]");
+  if (totalEl && window.fetch) {
+    fetch("https://huggingface.co/api/models?author=akal-lm&limit=30")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (items) {
+        if (!Array.isArray(items) || !items.length) return;
+        var sum = items.reduce(function (acc, m) { return acc + (Number(m.downloads) || 0); }, 0);
+        if (sum > 0) {
+          totalEl.textContent = sum.toLocaleString("id-ID") + "+";
+        }
+      })
+      .catch(function () {});
+  }
 })();

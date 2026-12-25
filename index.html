@@ -1,20 +1,38 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akal LM Research Initiative: Model Bahasa Indonesia Ringan dan Terbuka</title>
-  <meta name="description" content="Portal riset, katalog model Hugging Face, dokumentasi penggunaan, dan publikasi paper Akal LM Research Initiative: AI berbahasa Indonesia offline dari mikrokontroler 9 KB hingga Edge LLM.">
+  <title>Akal LM Research Initiative | Model AI Ringan Berbahasa Indonesia</title>
+  <meta name="description" content="Portal resmi Akal LM Research Initiative: katalog model Hugging Face, contoh penggunaan akal-starter, dan 5 publikasi riset AI offline berbahasa Indonesia dari mikrokontroler 9 KB hingga Edge LLM.">
+  <meta name="theme-color" content="#EEF4FC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("akal_theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="#top" class="wordmark">Akal LM</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z"/>
+            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z"/>
+          </svg>
+        </span>
+        <span>Akal LM</span>
+      </a>
+
       <nav aria-label="Navigasi utama">
         <ul class="nav-links">
           <li><a href="#model">Model</a></li>
@@ -23,44 +41,60 @@
           <li><a href="#kolaborasi">Kolaborasi</a></li>
         </ul>
       </nav>
-      <a class="btn btn--primary nav-cta" href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">Hubungi di LinkedIn</a>
-    </div>
-  </header>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </header>
+  </div>
 
   <main id="top">
 
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Model bahasa Indonesia dari mikrokontroler ke edge</h1>
-          <p class="lead">Model AI ringan berbahasa Indonesia yang berjalan penuh tanpa internet.</p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#model">Jelajahi katalog model</a>
-            <a class="btn btn--secondary" href="https://huggingface.co/akal-lm" target="_blank" rel="noopener noreferrer">Buka Hugging Face</a>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge-pill">Akal LM Research Initiative</span>
+            <h1 class="hero-title">AI ringan berbahasa <span class="highlight-word">Indonesia</span> dari MCU ke Edge</h1>
+            <p class="hero-sub">Ekosistem model terbuka yang berjalan 100% offline di laptop, ponsel, hingga mikrokontroler 9 KB tanpa internet dan tanpa GPU mahal.</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#model">Jelajahi katalog model</a>
+              <a class="btn btn--secondary" href="https://huggingface.co/akal-lm" target="_blank" rel="noopener noreferrer">Buka Hugging Face</a>
+            </div>
+          </div>
+
+          <div class="mascot-stage">
+            <div class="mascot-frame">
+              <span class="sticker sticker--top mono">9,28 KB MCU</span>
+              <div class="mascot-img-wrap">
+                <img src="./assets/mascot-hero.jpg" alt="Maskot otak ekspresif Akal LM memegang mikrokontroler" width="512" height="512">
+              </div>
+              <span class="sticker sticker--left">100% Offline</span>
+              <span class="sticker sticker--bottom mono">768 MB Edge LLM</span>
+            </div>
           </div>
         </div>
 
-        <aside class="ruler-box" aria-label="Spektrum ukuran model Akal LM">
-          <p class="ruler-caption">Spektrum jejak memori ekosistem Akal LM</p>
-          <ol class="ruler-list">
-            <li class="ruler-item">
-              <span class="ruler-size">9,28 KB</span>
-              <div class="ruler-desc">Akal-MCU Router Q4_0<span>Wemos D1 Mini, ESP32, STM32</span></div>
-            </li>
-            <li class="ruler-item">
-              <span class="ruler-size">481 KB</span>
-              <div class="ruler-desc">Akal-MCU TinyLM 1M<span>Bahasa alami ke JSON offline</span></div>
-            </li>
-            <li class="ruler-item">
-              <span class="ruler-size">240 MB</span>
-              <div class="ruler-desc">Akal-Nano-270M<span>Ponsel dan laptop ringan</span></div>
-            </li>
-            <li class="ruler-item">
-              <span class="ruler-size">768 MB</span>
-              <div class="ruler-desc">Akal-1B &amp; Islamic-1B<span>Asisten harian, RAG, fikih</span></div>
-            </li>
-          </ol>
-        </aside>
+        <ul class="proof-grid" aria-label="Ringkasan capaian Akal LM">
+          <li class="proof-card">
+            <span class="proof-val mono" data-hf-total>7.079+</span>
+            <span class="proof-label">Unduhan publik di 7 repositori Hugging Face</span>
+          </li>
+          <li class="proof-card">
+            <span class="proof-val mono">9,28 KB</span>
+            <span class="proof-label">Jejak Flash Akal-MCU Q4_0 di Wemos D1 Mini</span>
+          </li>
+          <li class="proof-card">
+            <span class="proof-val mono">5 Paper</span>
+            <span class="proof-label">Laporan riset terbuka lengkap dengan benchmark</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -69,138 +103,156 @@
         <div class="section-head">
           <div>
             <h2>Katalog model publik</h2>
-            <p>Bobot model terbuka di Hugging Face untuk dijalankan lokal.</p>
+            <p>Bobot model tersedia terbuka di Hugging Face untuk dijalankan lokal di berbagai kelas perangkat.</p>
           </div>
-          <div class="toggle-group" role="group" aria-label="Filter kategori model">
-            <button type="button" class="toggle-btn" data-filter="all" aria-pressed="true">Semua</button>
-            <button type="button" class="toggle-btn" data-filter="llm" aria-pressed="false">LLM</button>
-            <button type="button" class="toggle-btn" data-filter="rag" aria-pressed="false">RAG</button>
-            <button type="button" class="toggle-btn" data-filter="mcu" aria-pressed="false">MCU</button>
+          <div class="filter-bar" role="group" aria-label="Filter kategori model">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua (7)</button>
+            <button type="button" class="filter-pill" data-filter="llm" aria-pressed="false">LLM</button>
+            <button type="button" class="filter-pill" data-filter="rag" aria-pressed="false">RAG</button>
+            <button type="button" class="filter-pill" data-filter="mcu" aria-pressed="false">MCU</button>
           </div>
         </div>
 
-        <hr class="rule-double">
-        <div class="table-wrap">
-          <table class="model-table">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Ukuran</th>
-                <th>Target perangkat</th>
-                <th>Fokus penggunaan</th>
-                <th>Unduhan HF</th>
-                <th>Repositori</th>
-              </tr>
-            </thead>
-            <tbody id="model-tbody">
-              <tr data-cat="llm">
-                <td><span class="model-name">Akal-1B</span><span class="model-cat">Edge LLM Bahasa Indonesia</span></td>
-                <td class="mono">768 MB</td>
-                <td>Laptop CPU, RAM 2 GB</td>
-                <td>Percakapan, ringkasan, dan RAG lokal</td>
-                <td class="mono">5.133</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-1B-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="llm">
-                <td><span class="model-name">Akal-Islamic-1B</span><span class="model-cat">Spesialis Keislaman &amp; Fikih</span></td>
-                <td class="mono">768 MB</td>
-                <td>Laptop CPU, RAM 2 GB</td>
-                <td>Tanya jawab fikih dan istilah turats</td>
-                <td class="mono">646</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-Islamic-1B" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="llm">
-                <td><span class="model-name">Akal-Nano-270M</span><span class="model-cat">Ultra-Light Edge LLM</span></td>
-                <td class="mono">240 MB</td>
-                <td>Android, iOS, RAM 1 GB</td>
-                <td>Inferensi cepat di perangkat seluler</td>
-                <td class="mono">436</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-Nano-270M-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="rag">
-                <td><span class="model-name">Akal-Embed</span><span class="model-cat">Indonesian Text Embedding</span></td>
-                <td class="mono">119 MB</td>
-                <td>CPU standar, RAM 300 MB</td>
-                <td>Indeks semantik dokumen PDF dan teks</td>
-                <td class="mono">356</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-Embed-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="rag">
-                <td><span class="model-name">Akal-Rerank</span><span class="model-cat">Cross-Encoder Reranker</span></td>
-                <td class="mono">253 MB</td>
-                <td>CPU standar, RAM 512 MB</td>
-                <td>Pemeringkatan presisi konteks RAG</td>
-                <td class="mono">276</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-Rerank-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="llm">
-                <td><span class="model-name">Akal-Decision-0.6B</span><span class="model-cat">Intent &amp; Tool Router</span></td>
-                <td class="mono">396 MB</td>
-                <td>Laptop dan edge server</td>
-                <td>Klasifikasi niat dan pemilihan alat agen</td>
-                <td class="mono">232</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-Decision-0.6B-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-              <tr data-cat="mcu">
-                <td><span class="model-name">Akal-MCU</span><span class="model-cat">Bare-Metal C99 Dual-Tier</span></td>
-                <td class="mono">9,28 KB hingga 481 KB</td>
-                <td>Wemos D1 Mini, papan ESP32, STM32</td>
-                <td>Kontrol IoT bahasa alami offline</td>
-                <td class="mono">Rilis baru</td>
-                <td><a class="model-link" href="https://huggingface.co/akal-lm/Akal-MCU" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="model-grid" id="model-grid">
+          <article class="model-card" data-cat="llm">
+            <div class="model-top">
+              <span class="tag tag--llm">Edge LLM</span>
+              <span class="model-size mono">768 MB</span>
+            </div>
+            <h3>Akal-1B</h3>
+            <p class="model-desc">Model utama berbahasa Indonesia untuk percakapan harian, ringkasan, dan RAG lokal di laptop CPU (RAM 2 GB).</p>
+            <div class="model-meta">
+              <span class="mono">5.133 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-1B-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="llm">
+            <div class="model-top">
+              <span class="tag tag--islamic">Domain Fikih</span>
+              <span class="model-size mono">768 MB</span>
+            </div>
+            <h3>Akal-Islamic-1B</h3>
+            <p class="model-desc">Model 1B spesialis tanya jawab keislaman, rujukan fikih, dan pemahaman istilah kitab turats berbahasa Indonesia.</p>
+            <div class="model-meta">
+              <span class="mono">646 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Islamic-1B" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="llm">
+            <div class="model-top">
+              <span class="tag tag--llm">Mobile LLM</span>
+              <span class="model-size mono">240 MB</span>
+            </div>
+            <h3>Akal-Nano-270M</h3>
+            <p class="model-desc">Model ultra-ringan untuk ponsel Android, iPhone, dan laptop lawas dengan kebutuhan RAM mulai 1 GB.</p>
+            <div class="model-meta">
+              <span class="mono">436 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Nano-270M-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="rag">
+            <div class="model-top">
+              <span class="tag tag--rag">Embedding</span>
+              <span class="model-size mono">119 MB</span>
+            </div>
+            <h3>Akal-Embed</h3>
+            <p class="model-desc">Model embedding teks Bahasa Indonesia ringan (~300 MB RAM) untuk pencarian semantik dokumen PDF dan TXT offline.</p>
+            <div class="model-meta">
+              <span class="mono">356 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Embed-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="rag">
+            <div class="model-top">
+              <span class="tag tag--rag">Reranker</span>
+              <span class="model-size mono">253 MB</span>
+            </div>
+            <h3>Akal-Rerank</h3>
+            <p class="model-desc">Cross-encoder reranker lokal untuk meningkatkan presisi potongan konteks sebelum dikirim ke LLM pada pipeline RAG.</p>
+            <div class="model-meta">
+              <span class="mono">276 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Rerank-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="llm">
+            <div class="model-top">
+              <span class="tag tag--llm">Agent Router</span>
+              <span class="model-size mono">396 MB</span>
+            </div>
+            <h3>Akal-Decision-0.6B</h3>
+            <p class="model-desc">Model pengambil keputusan ringan untuk klasifikasi niat pengguna dan pemilihan alat pada alur kerja agen lokal.</p>
+            <div class="model-meta">
+              <span class="mono">232 unduhan</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Decision-0.6B-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="model-card" data-cat="mcu">
+            <div class="model-top">
+              <span class="tag tag--mcu">Bare-Metal C99</span>
+              <span class="model-size mono">9,28 KB - 481 KB</span>
+            </div>
+            <h3>Akal-MCU</h3>
+            <p class="model-desc">AI Bahasa Indonesia Dual-Tier Q4_0 tanpa OS untuk Wemos D1 Mini, ESP32, RP2040, dan STM32. Akurasi router 21/21.</p>
+            <div class="model-meta">
+              <span class="mono">Rilis terbaru</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-MCU" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="panduan" class="section section--ink">
+    <section id="panduan" class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Mulai dalam satu menit</h2>
-            <p>Contoh penggunaan via akal-starter untuk terminal, RAG web, dan mikrokontroler.</p>
+        <div class="quickstart-box">
+          <div class="qs-head">
+            <div>
+              <h2>Mulai dalam satu menit</h2>
+              <p style="color: var(--code-muted); margin-top: 4px;">Contoh cepat via repositori terbuka <a href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer" style="color: var(--sun); font-weight: 700;">akal-starter</a>.</p>
+            </div>
+            <div class="tab-bar" role="tablist" aria-label="Pilih contoh penggunaan">
+              <button type="button" class="tab-btn" role="tab" id="tab-ollama" aria-selected="true" aria-controls="panel-ollama">Ollama CLI</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-rag" aria-selected="false" aria-controls="panel-rag">Web RAG</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-mcu" aria-selected="false" aria-controls="panel-mcu">Akal-MCU C99</button>
+            </div>
           </div>
-          <a class="btn btn--on-ink" href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer">Repositori akal-starter</a>
-        </div>
 
-        <div class="tab-group" role="tablist" aria-label="Pilihan contoh penggunaan">
-          <button type="button" class="tab-btn" role="tab" id="tab-ollama" aria-selected="true" aria-controls="panel-ollama">Ollama CLI</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-rag" aria-selected="false" aria-controls="panel-rag">Web RAG Offline</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-mcu" aria-selected="false" aria-controls="panel-mcu">Akal-MCU C99</button>
-        </div>
-
-        <div class="code-panel" role="tabpanel" id="panel-ollama" aria-labelledby="tab-ollama">
-          <div class="code-bar">
-            <span class="code-label">Linux dan macOS: instalasi otomatis Akal-1B via Ollama</span>
-            <button type="button" class="copy-btn" data-copy="code-ollama">Salin perintah</button>
-          </div>
-          <pre class="code-pre"><code id="code-ollama">git clone https://github.com/luqni/akal-starter.git
+          <div class="code-panel" role="tabpanel" id="panel-ollama" aria-labelledby="tab-ollama">
+            <div class="code-bar">
+              <span>Linux dan macOS: instalasi otomatis Akal-1B via Ollama</span>
+              <button type="button" class="copy-btn" data-copy="code-ollama">Salin</button>
+            </div>
+            <pre class="code-pre"><code id="code-ollama">git clone https://github.com/luqni/akal-starter.git
 cd akal-starter
 bash install.sh</code></pre>
-        </div>
-
-        <div class="code-panel" role="tabpanel" id="panel-rag" aria-labelledby="tab-rag" hidden>
-          <div class="code-bar">
-            <span class="code-label">Tanya jawab dokumen PDF dengan Akal-1B dan Akal-Embed</span>
-            <button type="button" class="copy-btn" data-copy="code-rag">Salin perintah</button>
           </div>
-          <pre class="code-pre"><code id="code-rag">cd akal-starter/web-rag
+
+          <div class="code-panel" role="tabpanel" id="panel-rag" aria-labelledby="tab-rag" hidden>
+            <div class="code-bar">
+              <span>Tanya jawab dokumen lokal PDF / TXT dengan Akal-1B + Akal-Embed</span>
+              <button type="button" class="copy-btn" data-copy="code-rag">Salin</button>
+            </div>
+            <pre class="code-pre"><code id="code-rag">cd akal-starter/web-rag
 bash run_rag.sh
-# Buka http://localhost:8000</code></pre>
-        </div>
-
-        <div class="code-panel" role="tabpanel" id="panel-mcu" aria-labelledby="tab-mcu" hidden>
-          <div class="code-bar">
-            <span class="code-label">Kompilasi ISO C99 portabel untuk Wemos D1 Mini, ESP32, STM32</span>
-            <button type="button" class="copy-btn" data-copy="code-mcu">Salin perintah</button>
+# Buka http://localhost:8000 di browser Anda</code></pre>
           </div>
-          <pre class="code-pre"><code id="code-mcu">cd akal-starter/mcu/c99_portable_example
-bash run_c99_demo.sh</code></pre>
-        </div>
 
-        <p class="starter-note">Panduan Windows dan ponsel tersedia di <a href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer">github.com/luqni/akal-starter</a>.</p>
+          <div class="code-panel" role="tabpanel" id="panel-mcu" aria-labelledby="tab-mcu" hidden>
+            <div class="code-bar">
+              <span>Kompilasi ISO C99 portabel (Wemos D1 Mini, ESP32, RP2040, STM32)</span>
+              <button type="button" class="copy-btn" data-copy="code-mcu">Salin</button>
+            </div>
+            <pre class="code-pre"><code id="code-mcu">cd akal-starter/mcu/c99_portable_example
+bash run_c99_demo.sh
+# Sketch Arduino: mcu/wemos_d1_mini_demo/wemos_d1_mini_demo.ino</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -209,99 +261,91 @@ bash run_c99_demo.sh</code></pre>
         <div class="section-head">
           <div>
             <h2>Publikasi riset</h2>
-            <p>Lima laporan teknis Akal LM Research Initiative beserta benchmark empiris.</p>
+            <p>Lima laporan teknis Akal LM Research Initiative lengkap dengan data benchmark empiris.</p>
           </div>
         </div>
 
-        <ol class="paper-list">
-          <li class="paper-item">
-            <span class="paper-vol">Vol. 05</span>
+        <ol class="paper-grid">
+          <li class="paper-card">
+            <span class="vol-badge mono">Vol. 05</span>
             <div class="paper-body">
-              <h3>Akal-MCU: AI Bahasa Indonesia di Bawah 900 KB</h3>
-              <p>Router Q4_0 9,28 KB (21/21 akurasi) dan TinyLM 481 KB (100% valid JSON).</p>
+              <h3>Akal-MCU: Dual-Tier Bahasa Indonesia AI di Bawah 900 KB untuk IoT &amp; Mikrokontroler</h3>
+              <p>Router Q4_0 9,28 KB Flash (akurasi 21/21 di Wemos D1 Mini) dan TinyLM 481 KB (100% valid JSON).</p>
             </div>
-            <a class="paper-action" href="./papers/Akal_Vol5_MCU_IoT_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a class="btn btn--secondary btn--sm" href="./papers/Akal_Vol5_MCU_IoT_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Unduh PDF</a>
           </li>
-          <li class="paper-item">
-            <span class="paper-vol">Vol. 04</span>
+          <li class="paper-card">
+            <span class="vol-badge mono">Vol. 04</span>
             <div class="paper-body">
-              <h3>Benchmark Empiris Akal-Islamic-1B</h3>
-              <p>Evaluasi akurasi dalil dan bahasa model 1B spesialis rujukan fikih.</p>
+              <h3>Benchmark Empiris Akal-Islamic-1B pada Domain Keislaman</h3>
+              <p>Evaluasi akurasi dalil dan kepatuhan bahasa model 1B spesialis rujukan fikih Indonesia.</p>
             </div>
-            <a class="paper-action" href="./papers/Akal_Vol4_Benchmark_Islamic_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a class="btn btn--secondary btn--sm" href="./papers/Akal_Vol4_Benchmark_Islamic_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Unduh PDF</a>
           </li>
-          <li class="paper-item">
-            <span class="paper-vol">Vol. 03</span>
+          <li class="paper-card">
+            <span class="vol-badge mono">Vol. 03</span>
             <div class="paper-body">
-              <h3>Arsitektur Steering dan Importance Matrix</h3>
-              <p>Kuantisasi adaptif dan stabilisasi model parameter kecil pada CPU.</p>
+              <h3>Arsitektur Steering dan Importance Matrix Model Edge Indonesia</h3>
+              <p>Kuantisasi adaptif Bahasa Indonesia dan stabilisasi respons model parameter kecil pada CPU.</p>
             </div>
-            <a class="paper-action" href="./papers/Akal_Vol3_Architecture_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a class="btn btn--secondary btn--sm" href="./papers/Akal_Vol3_Architecture_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Unduh PDF</a>
           </li>
-          <li class="paper-item">
-            <span class="paper-vol">Vol. 02</span>
+          <li class="paper-card">
+            <span class="vol-badge mono">Vol. 02</span>
             <div class="paper-body">
-              <h3>Akal-Embed dan Pipeline RAG Offline</h3>
-              <p>Pencarian semantik dokumen lokal menggunakan Akal-Embed dan Akal-Rerank.</p>
+              <h3>Akal-Embed dan Pipeline RAG Offline Bahasa Indonesia</h3>
+              <p>Pencarian semantik dokumen lokal menggunakan pasangan Akal-Embed dan Akal-Rerank tanpa GPU.</p>
             </div>
-            <a class="paper-action" href="./papers/Akal_Embed_RAG_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a class="btn btn--secondary btn--sm" href="./papers/Akal_Embed_RAG_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Unduh PDF</a>
           </li>
-          <li class="paper-item">
-            <span class="paper-vol">Vol. 01</span>
+          <li class="paper-card">
+            <span class="vol-badge mono">Vol. 01</span>
             <div class="paper-body">
-              <h3>Akal Edge LLM: Fondasi AI Berdaulat</h3>
-              <p>Kompresi dan adaptasi model 1B dan 270M untuk perangkat terbatas.</p>
+              <h3>Akal Edge LLM: Fondasi Model Bahasa Indonesia Berdaulat</h3>
+              <p>Kompresi dan adaptasi model 1B dan 270M agar dapat diakses privat dan offline di perangkat terbatas.</p>
             </div>
-            <a class="paper-action" href="./papers/Akal_Edge_LLM_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+            <a class="btn btn--secondary btn--sm" href="./papers/Akal_Edge_LLM_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Unduh PDF</a>
           </li>
         </ol>
       </div>
     </section>
 
-    <section id="kolaborasi" class="section section--tinted">
+    <section id="kolaborasi" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="collab-box">
           <div>
-            <h2>Kolaborasi dan implementasi</h2>
-            <p>Terbuka untuk kemitraan riset, uji coba industri, dan adopsi AI lokal.</p>
+            <span class="badge-pill">Terbuka untuk kolaborasi</span>
+            <h2>Bangun solusi AI lokal bersama Akal LM</h2>
+            <p style="color: var(--ink-soft); margin-top: 10px;">Tertarik menguji ekosistem Akal LM untuk kebutuhan industri, perangkat IoT, riset kampus, atau pelatihan model khusus domain?</p>
+            <ul class="collab-pills">
+              <li>AI On-Premise &amp; RAG</li>
+              <li>IoT &amp; Mikrokontroler</li>
+              <li>Riset &amp; Fine-Tuning</li>
+              <li>Dukungan Komputasi</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">Diskusi via LinkedIn</a>
+              <a class="btn btn--secondary" href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer">Lihat akal-starter</a>
+            </div>
           </div>
-        </div>
 
-        <div class="collab-grid">
-          <div class="collab-col">
-            <h3>AI on-premise</h3>
-            <p>RAG dokumen internal dan asisten kerja lokal tanpa keluar jaringan.</p>
+          <div class="collab-mascot">
+            <img src="./assets/mascot-collab.jpg" alt="Maskot otak Akal LM melambai bersama laptop dan mikrokontroler" width="512" height="512">
           </div>
-          <div class="collab-col">
-            <h3>IoT mikrokontroler</h3>
-            <p>Integrasi Akal-MCU pada ESP32, Wemos D1 Mini, dan STM32.</p>
-          </div>
-          <div class="collab-col">
-            <h3>Riset bersama</h3>
-            <p>Kolaborasi akademik, evaluasi benchmark lokal, atau pelatihan khusus domain.</p>
-          </div>
-        </div>
-
-        <div class="collab-cta">
-          <p>Tertarik menguji model Akal LM atau menjajaki kerja sama riset?</p>
-          <a class="btn btn--primary" href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">Diskusi melalui LinkedIn</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-mast">Akal LM Research Initiative</div>
-      <div class="footer-row">
-        <span>Inisiatif riset independen AI ringan berbahasa Indonesia. Lisensi MIT, Apache-2.0, dan Gemma Terms of Use.</span>
-        <ul class="footer-links">
-          <li><a href="https://huggingface.co/akal-lm" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
-          <li><a href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer">GitHub Starter</a></li>
-          <li><a href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        </ul>
-      </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Akal LM Research Initiative</strong>. Inisiatif riset independen AI ringan berbahasa Indonesia (MIT, Apache-2.0, Gemma Terms of Use).</span>
+      <ul class="footer-links">
+        <li><a href="https://huggingface.co/akal-lm" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+        <li><a href="https://github.com/luqni/akal-starter" target="_blank" rel="noopener noreferrer">GitHub Starter</a></li>
+        <li><a href="https://linkedin.com/in/muhammad-luqni-baehaqi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 
