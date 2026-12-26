@@ -93,7 +93,7 @@
         <ul class="proof-grid" aria-label="Ringkasan capaian Akal LM">
           <li class="proof-card">
             <span class="proof-val mono" data-hf-total>7.079+</span>
-            <span class="proof-label">Unduhan publik di 7 repositori Hugging Face</span>
+            <span class="proof-label">Unduhan publik di 8 repositori Hugging Face</span>
           </li>
           <li class="proof-card">
             <span class="proof-val mono">9,28 KB</span>
@@ -115,10 +115,11 @@
             <p>Bobot model tersedia terbuka di Hugging Face untuk dijalankan lokal di berbagai kelas perangkat.</p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter kategori model">
-            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua (7)</button>
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua (8)</button>
             <button type="button" class="filter-pill" data-filter="llm" aria-pressed="false">LLM</button>
             <button type="button" class="filter-pill" data-filter="rag" aria-pressed="false">RAG</button>
             <button type="button" class="filter-pill" data-filter="mcu" aria-pressed="false">MCU</button>
+            <button type="button" class="filter-pill" data-filter="voice" aria-pressed="false">Voice</button>
           </div>
         </div>
 
@@ -213,6 +214,19 @@
               <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-MCU" target="_blank" rel="noopener noreferrer">Hugging Face</a>
             </div>
           </article>
+
+          <article class="model-card" data-cat="voice">
+            <div class="model-top">
+              <span class="tag tag--islamic">Voice TTS</span>
+              <span class="model-size mono">116 MB (Q4)</span>
+            </div>
+            <h3>Akal-Voice-ID</h3>
+            <p class="model-desc">Text-to-Speech Bahasa Indonesia &amp; Islami 91M Q4 offline di CPU (24 kHz) dengan 5-second zero-shot voice cloning.</p>
+            <div class="model-meta">
+              <span class="mono">Rilis terbaru</span>
+              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-Voice-ID" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -229,6 +243,7 @@
               <button type="button" class="tab-btn" role="tab" id="tab-ollama" aria-selected="true" aria-controls="panel-ollama">Ollama CLI</button>
               <button type="button" class="tab-btn" role="tab" id="tab-rag" aria-selected="false" aria-controls="panel-rag">Web RAG</button>
               <button type="button" class="tab-btn" role="tab" id="tab-mcu" aria-selected="false" aria-controls="panel-mcu">Akal-MCU C99</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-voice" aria-selected="false" aria-controls="panel-voice">Akal-Voice-ID</button>
             </div>
           </div>
 
@@ -260,6 +275,16 @@ bash run_rag.sh
             <pre class="code-pre"><code id="code-mcu">cd akal-starter/mcu/c99_portable_example
 bash run_c99_demo.sh
 # Sketch Arduino: mcu/wemos_d1_mini_demo/wemos_d1_mini_demo.ino</code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="panel-voice" aria-labelledby="tab-voice" hidden>
+            <div class="code-bar">
+              <span>Studio TTS Bahasa Indonesia &amp; Voice Cloning 5 Detik (Offline CPU)</span>
+              <button type="button" class="copy-btn" data-copy="code-voice">Salin</button>
+            </div>
+            <pre class="code-pre"><code id="code-voice">cd akal-starter/voice
+bash run_voice.sh
+# Buka http://localhost:8010 di browser Anda</code></pre>
           </div>
         </div>
       </div>
