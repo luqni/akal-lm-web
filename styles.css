@@ -186,7 +186,7 @@ a {
 
 .btn--primary {
   background-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--btn-primary-ink);
 }
 
 .btn--primary:hover {
@@ -347,7 +347,7 @@ a {
   bottom: 24px;
   left: -16px;
   background-color: var(--mint-soft);
-  color: #141B29;
+  color: var(--ink);
   transform: rotate(-2.5deg);
 }
 
@@ -355,7 +355,7 @@ a {
   bottom: -14px;
   right: 22px;
   background-color: var(--accent-soft);
-  color: #141B29;
+  color: var(--ink);
   transform: rotate(1.5deg);
 }
 
@@ -487,7 +487,7 @@ a {
   border-radius: var(--radius-pill);
   font-size: 0.76rem;
   font-weight: 800;
-  color: #141B29;
+  color: var(--ink);
 }
 
 .tag--llm { background-color: var(--accent-soft); }
@@ -651,7 +651,7 @@ a {
   border: 2px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--coral-soft);
-  color: #141B29;
+  color: var(--ink);
   font-size: 0.82rem;
   font-weight: 800;
   white-space: nowrap;
