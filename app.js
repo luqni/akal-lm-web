@@ -61,14 +61,16 @@
     });
   });
 
-  /* 5. Live total Hugging Face downloads (graceful fallback to static verified number) */
+  /* 5. Live total Hugging Face all-time downloads (graceful fallback to static verified number) */
   var totalEl = document.querySelector("[data-hf-total]");
   if (totalEl && window.fetch) {
-    fetch("https://huggingface.co/api/models?author=akal-lm&limit=30")
+    fetch("https://huggingface.co/api/models?author=akal-lm&limit=50&expand[]=downloadsAllTime&expand[]=downloads")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (items) {
         if (!Array.isArray(items) || !items.length) return;
-        var sum = items.reduce(function (acc, m) { return acc + (Number(m.downloads) || 0); }, 0);
+        var sum = items.reduce(function (acc, m) {
+          return acc + (Number(m.downloadsAllTime != null ? m.downloadsAllTime : m.downloads) || 0);
+        }, 0);
         if (sum > 0) {
           totalEl.textContent = sum.toLocaleString("id-ID") + "+";
         }
