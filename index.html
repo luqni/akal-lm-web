@@ -241,9 +241,21 @@
             </div>
             <h3>Akal-STT-ID</h3>
             <p class="model-desc">Speech-to-Text Bahasa Indonesia &amp; Islami offline di CPU (GGML Q5_0) lengkap dengan Adaptive VAD dan Normalizer Rp, WIB, °C, QS., &amp; HR.</p>
+            <audio controls preload="none" style="width: 100%; height: 36px;">
+              <source src="./assets/sample_akal_stt.ogg" type="audio/ogg">
+            </audio>
+            <details style="margin-top: 8px; font-size: 0.84rem; color: var(--muted);">
+              <summary style="cursor: pointer; font-weight: 600; color: var(--ink);">Lihat Hasil Transkrip &amp; ITN (6.36s CPU)</summary>
+              <p class="mono" style="margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--surface-alt, rgba(127,127,127,0.08)); line-height: 1.45;">
+                "Assalamu'alaikum warahmatullahi wabarakatuh. Halo ini adalah sampel suara bahasa Indonesia dari ekosistem akal voice berjalan 100% offline di CPU tanpa GPU."
+              </p>
+            </details>
             <div class="model-meta">
-              <span class="mono">Rilis terbaru</span>
-              <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-STT-ID" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              <span class="mono">~175 MB RAM · CPU</span>
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <a class="hf-link" href="https://github.com/luqni/akal-starter/tree/main/stt" target="_blank" rel="noopener noreferrer">Starter Pack</a>
+                <a class="hf-link" href="https://huggingface.co/akal-lm/Akal-STT-ID" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              </div>
             </div>
           </article>
         </div>
@@ -263,6 +275,7 @@
               <button type="button" class="tab-btn" role="tab" id="tab-rag" aria-selected="false" aria-controls="panel-rag">Web RAG</button>
               <button type="button" class="tab-btn" role="tab" id="tab-mcu" aria-selected="false" aria-controls="panel-mcu">Akal-MCU C99</button>
               <button type="button" class="tab-btn" role="tab" id="tab-voice" aria-selected="false" aria-controls="panel-voice">Akal-Voice-ID</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-stt" aria-selected="false" aria-controls="panel-stt">Akal-STT-ID</button>
             </div>
           </div>
 
@@ -304,6 +317,16 @@ bash run_c99_demo.sh
             <pre class="code-pre"><code id="code-voice">cd akal-starter/voice
 bash run_voice.sh
 # Buka http://localhost:8010 di browser Anda</code></pre>
+          </div>
+
+          <div class="code-panel" role="tabpanel" id="panel-stt" aria-labelledby="tab-stt" hidden>
+            <div class="code-bar">
+              <span>Speech-to-Text Bahasa Indonesia &amp; Islami + Adaptive VAD &amp; ITN (Offline CPU)</span>
+              <button type="button" class="copy-btn" data-copy="code-stt">Salin</button>
+            </div>
+            <pre class="code-pre"><code id="code-stt">cd akal-starter/stt
+pip install -r requirements.txt
+bash run_stt.sh sample.ogg</code></pre>
           </div>
         </div>
       </div>
